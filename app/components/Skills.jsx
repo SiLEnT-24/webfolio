@@ -28,7 +28,7 @@ const Skills = () => {
   return (
     <section id="skills" className="w-full px-[8%] sm:px-[12%] py-10 scroll-mt-20">
       <h4 className="text-center mb-2 text-lg font-Ovo">What I work with</h4>
-      <h2 className="text-center text-5xl font-Ovo">Skills</h2>
+      <h2 className="display-title text-center">Skills</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-12 max-w-4xl mx-auto">
         {skillGroups.map(({ title, description, items }, index) => (
@@ -40,13 +40,13 @@ const Skills = () => {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className="glass glass-hover rounded-2xl p-6"
           >
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-white">{title}</h3>
-            <p className="text-sm text-gray-600 dark:text-white/70 mb-4">{description}</p>
+            <h3 className="text-lg font-semibold text-[var(--text)]">{title}</h3>
+            <p className="text-sm text-[var(--muted)] mb-4">{description}</p>
             <ul className="flex flex-wrap gap-2">
               {items.map((item) => (
                 <li
                   key={item}
-                  className="px-4 py-1 text-sm rounded-full leading-6 bg-white/50 border border-white/70 dark:bg-white/10 dark:border-white/20"
+                  className="px-4 py-1 text-sm rounded-full leading-6 bg-[var(--surface-strong)] border border-[var(--surface-border)] text-[var(--muted)]"
                 >
                   {item}
                 </li>

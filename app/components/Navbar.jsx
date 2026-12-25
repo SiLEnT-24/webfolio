@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { assets } from '@/assets/assets'
 import Image from 'next/image'
+import { motion, useScroll } from 'motion/react'
 
 const links = [
   { label: 'Home', href: '#top' },
@@ -12,6 +13,7 @@ const links = [
 ]
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
+  const { scrollYProgress } = useScroll()
   const [isScroll, setIsScroll] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('#top')
@@ -55,9 +57,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
   return (
     <nav
       className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 transition duration-300 ${
-        isScroll ? 'glass shadow-sm' : ''
+        isScroll ? 'bg-[var(--bg)]' : ''
       }`}
     >
+      {/* reading progress */}
+      <motion.div style={{ scaleX: scrollYProgress }} className="absolute left-0 bottom-0 h-0.5 w-full origin-left bg-[#4b32e8]" />
       <a href="#top" aria-label="Go to top">
         <Image
           src={isDarkMode ? assets.logo_dark : assets.logo}
@@ -66,21 +70,16 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         />
       </a>
 
-      <ul className="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-10 py-3 glass">
+      <ul className="hidden md:flex flex-1 items-center justify-evenly">
         {links.map(({ label, href }) => (
           <li key={href}>
             <a
               href={href}
-              className={`font-Ovo relative pb-1 transition ${
+              className={`nav-link relative pb-1 transition ${
                 active === href ? 'accent-text' : ''
               }`}
             >
               {label}
-              <span
-                className={`absolute left-0 -bottom-0.5 h-[2px] bg-current transition-all duration-300 ${
-                  active === href ? 'w-full' : 'w-0'
-                }`}
-              />
             </a>
           </li>
         ))}
@@ -94,13 +93,6 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         >
           <Image src={isDarkMode ? assets.sun_icon : assets.moon_icon} alt="" className="w-5" />
         </button>
-
-        <a
-          href="#contact"
-          className="hidden lg:flex items-center gap-3 px-10 py-2.5 glass rounded-full ml-2 font-Ovo hover:scale-105 transition"
-        >
-          Contact <Image src={assets.arrow_icon} alt="" className="w-3" />
-        </a>
 
         <button
           className="block md:hidden ml-1 glass rounded-full p-2"

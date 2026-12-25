@@ -1,0 +1,145 @@
+:root {
+  --bg: var(--page-bg);
+  --ink: var(--text);
+  --card: var(--surface);
+  --line: var(--surface-border);
+}
+
+.dark {
+  --bg: var(--page-bg);
+  --ink: var(--text);
+  --card: var(--surface);
+  --line: var(--surface-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Outfit, sans-serif;
+}
+
+body .font-Ovo {
+  font-family: Outfit, sans-serif;
+}
+
+.display,
+.display-title,
+section h3 {
+  font-family: Outfit, sans-serif;
+}
+
+.display {
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-size: clamp(2.6rem, 10vw, 9rem);
+}
+
+.thin {
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  margin-right: 0.12em;
+}
+
+.display-title {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+.glass,
+.glass-strong {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--surface-shadow);
+}
+
+.glass-hover:hover {
+  border-color: var(--accent-secondary);
+}
+
+.accent-text {
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
+}
+
+.eq-bar {
+  background: currentColor !important;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  opacity: 0.66;
+  transition: opacity 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link.accent-text {
+  opacity: 1;
+  box-shadow: 0 1px 0 currentColor;
+}
+
+.portrait {
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.hl {
+  color: var(--accent-foreground);
+}
+
+.echo {
+  text-shadow: 0 -0.42em 0 var(--line), 0 -0.84em 0 var(--line);
+}
+
+section[id],
+footer {
+  width: 100%;
+  padding-left: max(6%, calc((100% - 72rem) / 2)) !important;
+  padding-right: max(6%, calc((100% - 72rem) / 2)) !important;
+}
+
+section[id] {
+  padding-top: 6rem !important;
+  padding-bottom: 6rem !important;
+  scroll-margin-top: 5rem !important;
+}
+
+section[id] + section[id] {
+  border-top: 1px solid var(--line);
+}
+
+section[id] > h4 {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+p {
+  line-height: 1.75;
+}
+
+a.rounded-full,
+button.rounded-full {
+  transition: transform 200ms ease, opacity 200ms ease, background-color 200ms ease;
+}
+
+a.rounded-full:hover,
+button.rounded-full:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

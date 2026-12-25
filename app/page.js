@@ -9,18 +9,16 @@ import Services from './components/Services'
 import Work from './components/Work'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import MusicPlayer from './components/MusicPlayer'
 
 export default function Home() {
-  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(true)
   const [ready, setReady] = useState(false)
 
   // Read saved theme once on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem('theme')
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      setIsDarkMode(saved ? saved === 'dark' : prefersDark)
+      setIsDarkMode(saved ? saved === 'dark' : true)
     } catch {
       setIsDarkMode(false)
     }
@@ -44,7 +42,7 @@ export default function Home() {
     <>
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-1 origin-left z-[60] bg-gradient-to-r from-lime-400 via-violet-500 to-lime-300"
+        className="fixed top-0 left-0 right-0 h-px origin-left z-[60] bg-[var(--accent-secondary)]"
       />
 
       <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
@@ -57,7 +55,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer isDarkMode={isDarkMode} />
-      <MusicPlayer />
     </>
   )
 }

@@ -7,7 +7,7 @@ import { motion } from 'motion/react'
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'e1ce3145-2e2e-4fa7-95c4-50a1cdf84d9b'
 
 const fieldClass =
-  'w-full p-3 outline-none rounded-xl glass focus:ring-2 focus:ring-violet-400 placeholder:text-gray-500 dark:placeholder:text-white/50 transition'
+  'contact-field w-full p-3 outline-none rounded-xl glass focus:ring-2 focus:ring-[var(--accent-secondary)] transition'
 
 const Contact = () => {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
@@ -52,13 +52,8 @@ const Contact = () => {
       id="contact"
       className="w-full px-[8%] sm:px-[12%] py-10 scroll-mt-20"
     >
-      <h4 className="text-center mb-2 text-lg font-Ovo">Connect with me</h4>
-      <h2 className="text-center text-5xl font-Ovo">Get in touch</h2>
-
-      <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
-        I would be happy to hear from you! If you have any questions, comments, or feedback, please
-        use the form below.
-      </p>
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)] mb-3">Have a project in mind?</p>
+      <h2 className="display-title text-center mb-12">Let’s work together.</h2>
 
       <form
         onSubmit={onSubmit}

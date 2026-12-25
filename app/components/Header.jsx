@@ -1,111 +1,102 @@
 import Image from 'next/image'
 import { assets } from '@/assets/assets'
 import React, { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import './theme.css'
 
-const roles = ['AI Engineer', 'Backend Developer', 'LLM App Builder', 'Problem Solver']
+const roles = ['AI Engineer', 'Backend Developer', 'Problem Solver']
+const stats = [['3+', 'AI projects built'], ['2', 'LLM APIs integrated']]
+
+const rise = (delay, still) => ({
+  initial: { opacity: 0, y: still ? 0 : 40 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: still ? 0.01 : 0.7, delay: still ? 0 : delay },
+})
 
 const Header = () => {
-  // Simple typewriter effect
-  const [text, setText] = useState('')
-  const [roleIdx, setRoleIdx] = useState(0)
+  // The portrait moves at a different speed while scrolling
+  const { scrollY } = useScroll()
+  const still = useReducedMotion()
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [characterCount, setCharacterCount] = useState(0)
   const [deleting, setDeleting] = useState(false)
+  const photoY = useTransform(scrollY, [0, 700], [0, still ? 0 : 60])
 
   useEffect(() => {
-    const full = roles[roleIdx]
-    const speed = deleting ? 40 : 90
-    const t = setTimeout(() => {
-      if (!deleting && text === full) {
-        setTimeout(() => setDeleting(true), 1200)
-      } else if (deleting && text === '') {
+    if (still) return
+
+    const role = roles[roleIndex]
+    const complete = characterCount === role.length
+    const delay = complete && !deleting ? 1200 : deleting ? 45 : 85
+    const timer = setTimeout(() => {
+      if (complete && !deleting) {
+        setDeleting(true)
+      } else if (deleting && characterCount === 0) {
         setDeleting(false)
-        setRoleIdx((i) => (i + 1) % roles.length)
+        setRoleIndex((current) => (current + 1) % roles.length)
       } else {
-        setText(full.slice(0, text.length + (deleting ? -1 : 1)))
+        setCharacterCount((current) => current + (deleting ? -1 : 1))
       }
-    }, speed)
-    return () => clearTimeout(t)
-  }, [text, deleting, roleIdx])
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [characterCount, deleting, roleIndex, still])
 
   return (
-    <div className="w-11/12 max-w-3xl text-center mx-auto min-h-screen flex flex-col items-center justify-center gap-4 pt-20">
-      <motion.div
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.8, type: 'spring', stiffness: 100 }}
-        className="p-1.5 rounded-full glass-strong"
-      >
-        <Image src={assets.profile_img} alt="Alok Kumar" className="rounded-full w-32" priority />
+  <header className="relative min-h-screen flex flex-col items-center pt-24 px-4 overflow-hidden text-center">
+    <motion.div style={{ y: photoY }} className="relative -mt-4 sm:-mt-10 w-64 sm:w-96">
+      <motion.div {...rise(0.3, still)}>
+        <motion.div
+          animate={still ? undefined : { y: [0, -10, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <Image src={assets.profile_img} alt="Alok Kumar" className="portrait w-full h-auto" priority />
+        </motion.div>
+        <dl className="absolute bottom-2 inset-x-0 z-20 flex justify-center divide-x divide-current">
+          {stats.map(([value, label]) => (
+            <div key={label} className="px-5">
+              <dt className="display !text-2xl">{value}</dt>
+              <dd className="text-xs">{label}</dd>
+            </div>
+          ))}
+        </dl>
       </motion.div>
+    </motion.div>
 
-      <motion.h3
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex items-end gap-2 text-xl md:text-2xl mb-1 font-Ovo"
+    <motion.div {...rise(0.5, still)} className="my-8 w-full max-w-4xl">
+      <p className="mx-auto max-w-xl">Hi, I’m Alok Kumar, a B.Tech CSE student building AI apps with Python, OpenAI and Google Gemini.</p>
+      <p
+        aria-label="AI Engineer, Backend Developer, Problem Solver"
+        className="display mt-4 min-h-[1.05em] whitespace-nowrap"
+        style={{ fontSize: 'clamp(1.8rem, 9vw, 5.5rem)', color: 'var(--accent-foreground, var(--ink))' }}
       >
-        Hi! I am Alok Kumar <Image src={assets.hand_icon} alt="" className="w-6" />
-      </motion.h3>
-
-      <motion.h1
-        initial={{ y: -30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="text-3xl sm:text-6xl lg:text-[66px] font-Ovo leading-tight min-h-[1.2em]"
-        aria-label="AI Engineer"
-      >
-        <span className="accent-text">{text}</span>
-        <span className="inline-block w-[3px] h-[0.9em] bg-current ml-1 align-middle animate-pulse" />
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.7 }}
-        className="max-w-2xl mx-auto font-Ovo glass rounded-2xl px-6 py-4"
-      >
-        B.Tech CSE student skilled in Python, LLM APIs, and backend development. Built AI-powered
-        applications using OpenAI and Google Gemini APIs, with a focus on AI/ML, DSA, and practical
-        software development.
-      </motion.p>
-
-      <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
-        <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.6, delay: 1 }}
-          href="#contact"
-          className="primary-button px-10 py-3 rounded-full flex items-center gap-2 shadow-lg transition"
+        <span aria-hidden="true">{still ? roles[0] : roles[roleIndex].slice(0, characterCount)}</span>
+        <motion.span
+          aria-hidden="true"
+          animate={still ? undefined : { opacity: [1, 0, 1] }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+          className="ml-1 inline-block font-normal"
         >
-          Contact <Image src={assets.right_arrow_white} alt="" className="w-4 invert" />
-        </motion.a>
-
-        <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          href="/RESUME.pdf"
-          download
-          className="px-10 py-3 rounded-full glass-strong flex items-center gap-2"
-        >
-          My resume <Image src={assets.download_icon} alt="" className="w-4 dark:invert" />
-        </motion.a>
+          |
+        </motion.span>
+      </p>
+      <div className="flex flex-wrap justify-center gap-3 mt-5">
+        <motion.a href="#work" whileHover={still ? undefined : { y: -3, scale: 1.03 }} whileTap={still ? undefined : { scale: 0.97 }} className="primary-button px-8 py-3 rounded-full">View my work</motion.a>
+        <motion.a href="/RESUME.pdf" download whileHover={still ? undefined : { y: -3, scale: 1.03 }} whileTap={still ? undefined : { scale: 0.97 }} className="glass px-8 py-3 rounded-full">Download resume</motion.a>
       </div>
+    </motion.div>
 
-      {/* scroll hint */}
-      <motion.a
-        href="#about"
-        aria-label="Scroll to about section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.7, y: [0, 8, 0] }}
-        transition={{ delay: 2, y: { repeat: Infinity, duration: 1.6 } }}
-        className="mt-6 text-sm"
-      >
-        Scroll
-      </motion.a>
-    </div>
+    <motion.a
+      href="#about"
+      aria-label="Scroll to about section"
+      animate={still ? undefined : { y: [0, 7, 0] }}
+      transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+      whileHover={still ? undefined : { scale: 1.08 }}
+      className="glass absolute left-6 bottom-24 hidden md:flex w-12 h-12 rounded-full items-center justify-center"
+    >
+      ↓
+    </motion.a>
+  </header>
   )
 }
 
