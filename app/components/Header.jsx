@@ -64,7 +64,7 @@ const Header = () => {
     </motion.div>
 
     <motion.div {...rise(0.5, still)} className="my-8 w-full max-w-4xl">
-      <p className="mx-auto max-w-xl">Hi, I’m Alok Kumar, a B.Tech CSE student building AI apps with Python, OpenAI and Google Gemini.</p>
+      <p className="mx-auto max-w-xl">Hi, I’m Alok Kumar, A B.Tech CSE student building AI-powered web applications using Python, Django, HTML, Bootstrap, and JavaScript.</p>
       <p
         aria-label="AI Engineer, Backend Developer, Problem Solver"
         className="display mt-4 min-h-[1.05em] whitespace-nowrap"
