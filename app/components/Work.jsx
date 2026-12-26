@@ -19,7 +19,56 @@ const Work = () => (
       ))}
       <span className="relative">Work</span>
     </h2>
-    <div className="grid md:grid-cols-2 gap-6">
+    <div className="grid md:grid-cols-2 gap-5 mb-10">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6 }}
+        className="glass rounded-2xl p-6 sm:p-8"
+      >
+        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-2">Frontend development</p>
+        <h3 className="text-2xl font-semibold mb-2">Responsive, interactive interfaces</h3>
+        <p className="text-sm text-[var(--muted)] max-w-2xl mb-5">
+          I create accessible, responsive web experiences with reusable components, thoughtful layouts,
+          and smooth interactions.
+        </p>
+        <ul aria-label="Frontend technologies" className="flex flex-wrap gap-2">
+          {['HTML', 'CSS', 'JavaScript', 'React', 'Next.js'].map((technology) => (
+            <li
+              key={technology}
+              className="px-3 py-1.5 text-sm rounded-full bg-[var(--surface-strong)] border border-[var(--surface-border)] text-[var(--muted)]"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="glass rounded-2xl p-6 sm:p-8"
+      >
+        <p className="text-xs uppercase tracking-[0.18em] text-[var(--muted)] mb-2">Backend development</p>
+        <h3 className="text-2xl font-semibold mb-2">APIs, data, and AI integrations</h3>
+        <p className="text-sm text-[var(--muted)] max-w-2xl mb-5">
+          I build server-side features with Python and Node.js, connect applications to databases,
+          and integrate APIs for practical AI-powered experiences.
+        </p>
+        <ul aria-label="Backend technologies" className="flex flex-wrap gap-2">
+          {['Python', 'Node.js', 'Django', 'REST APIs', 'MySQL', 'MongoDB', 'LLM APIs'].map((technology) => (
+            <li
+              key={technology}
+              className="px-3 py-1.5 text-sm rounded-full bg-[var(--surface-strong)] border border-[var(--surface-border)] text-[var(--muted)]"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </div>    <div className="grid md:grid-cols-2 gap-6">
       {workData.map((p, i) => (
         <motion.article key={p.title} className={i % 2 ? 'md:mt-24' : ''}>
         <motion.a
@@ -50,3 +99,6 @@ const Work = () => (
 )
 
 export default Work
+
+
+
