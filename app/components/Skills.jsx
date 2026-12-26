@@ -5,17 +5,17 @@ const skillGroups = [
   {
     title: 'Languages',
     description: 'What I write most of my code in.',
-    items: ['Python', 'Java', 'JavaScript'],
+    items: ['Python', 'HTML', 'CSS', 'JavaScript'],
   },
   {
     title: 'Backend & Data',
     description: 'Building APIs and storing data.',
-    items: ['Node.js', 'MySQL', 'REST APIs'],
+    items: ['Node.js', 'Python', 'REST APIs','Django', 'MySQL', 'MongoDB'],
   },
   {
     title: 'AI & LLMs',
-    description: 'Integrating language models into real apps.',
-    items: ['OpenAI API', 'Google Gemini API', 'AI Agents', 'Resume Analysis'],
+    description: 'Integrating Large Language Models (LLMs) into real-world applications.',
+    items: ['OpenAI API', 'Google Gemini API', 'OpenRouter', 'AbuseIPDB', 'VirusTotal','GeoLite2_db'],
   },
   {
     title: 'Computer Science',

@@ -14,6 +14,23 @@ const About = () => {
 
   return (
     <section ref={ref} id="about" className="px-[8%] py-24 scroll-mt-20 overflow-hidden">
+      <div className="max-w-2xl ml-auto mt-24">
+        <p className="text-xl leading-relaxed">
+          I’m a B.Tech CSE student passionate about <span className="hl">AI/ML, full-stack development, 
+          and backend engineering</span>, with a strong interest in <span className="hl">Data Structures &amp; Algorithms</span>. 
+          I continuously improve my skills by building practical projects and exploring new technologies.
+
+        </p>
+        <a href="/RESUME.pdf" download className="glass inline-block rounded-full px-6 py-3 mt-6">Download my resume</a>
+        <ul aria-label="Tools I use" className="flex flex-wrap gap-3 mt-8">
+          {toolsData.map((tool, i) => (
+            <li key={i} className="glass rounded-xl p-3">
+              <Image src={tool} alt="" className="w-6" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      
       <div className="grid md:grid-cols-2 gap-16 items-center">
         <motion.p
           initial={{ opacity: 0, y: 40 }}
@@ -21,8 +38,11 @@ const About = () => {
           transition={{ duration: 0.8 }}
           className="text-2xl sm:text-3xl leading-snug max-w-lg"
         >
-          I build <span className="hl">practical AI software</span>, from resume analysis and AI agents
-          to email automation, using <span className="hl">Python, Node.js and LLM APIs</span>.
+          
+        I build <span className="hl">practical AI-powered applications</span>,
+        including resume analyzers, conversational AI agents, AI phishing detectors, 
+        ThreatIntel, and SmartNotes, using <span className="hl">Python, Django, Node.js, React,
+        MongoDB, MySQL, and LLM APIs</span>.
         </motion.p>
         <motion.div style={{ y: shift }} className="relative h-80 sm:h-96">
           {workData.slice(0, 3).map((p, i) => (
@@ -33,21 +53,6 @@ const About = () => {
             />
           ))}
         </motion.div>
-      </div>
-
-      <div className="max-w-2xl ml-auto mt-24">
-        <p className="text-xl leading-relaxed">
-          I’m a B.Tech CSE student interested in <span className="hl">AI/ML, backend development</span> and{' '}
-          <span className="hl">Data Structures &amp; Algorithms</span>, and I keep improving by building.
-        </p>
-        <a href="/RESUME.pdf" download className="glass inline-block rounded-full px-6 py-3 mt-6">Download my resume</a>
-        <ul aria-label="Tools I use" className="flex flex-wrap gap-3 mt-8">
-          {toolsData.map((tool, i) => (
-            <li key={i} className="glass rounded-xl p-3">
-              <Image src={tool} alt="" className="w-6" />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
