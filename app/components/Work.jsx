@@ -68,7 +68,8 @@ const Work = () => (
           ))}
         </ul>
       </motion.div>
-    </div>    <div className="grid md:grid-cols-2 gap-6">
+    </div>
+    <div className="grid md:grid-cols-2 gap-6">
       {workData.map((p, i) => (
         <motion.article key={p.title} className={i % 2 ? 'md:mt-24' : ''}>
         <motion.a
@@ -99,6 +100,4 @@ const Work = () => (
 )
 
 export default Work
-
-
 
