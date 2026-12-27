@@ -7,7 +7,21 @@ const Services = () => {
 
   return (
   <section id="services" className="px-[8%] py-24 scroll-mt-20">
-    <h2 className="text-sm mb-6">What I do</h2>
+    <h2 className="display-title relative text-center mb-12">
+          {[2, 1].map((n) => (
+            <motion.span
+              key={n}
+              aria-hidden="true"
+              className="absolute right-0 top-0"
+              initial={{ y: 0, opacity: 0 }}
+              whileInView={{ y: `${n * -0.45}em`, opacity: 0.18 / n }}
+              transition={{ duration: 0.9, delay: n * 0.15 }}
+            >
+              Services
+            </motion.span>
+          ))}
+          
+        </h2>
     <ul className="max-w-3xl ml-auto space-y-3">
       {serviceData.map(({ title, description, link }, i) => (
         <motion.li

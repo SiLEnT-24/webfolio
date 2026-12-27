@@ -52,6 +52,20 @@ const Contact = () => {
       id="contact"
       className="w-full px-[8%] sm:px-[12%] py-10 scroll-mt-20"
     >
+      <h2 className="display-title relative text-center mb-12">
+            {[2, 1].map((n) => (
+              <motion.span
+                key={n}
+                aria-hidden="true"
+                className="absolute right-0 top-0"
+                initial={{ y: 0, opacity: 0 }}
+                whileInView={{ y: `${n * -0.45}em`, opacity: 0.18 / n }}
+                transition={{ duration: 0.9, delay: n * 0.15 }}
+              >
+                Contact
+              </motion.span>
+            ))}
+          </h2>
       <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)] mb-3">Have a project in mind?</p>
       <h2 className="display-title text-center mb-12">Let’s work together.</h2>
 

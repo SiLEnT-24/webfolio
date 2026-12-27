@@ -92,16 +92,16 @@ export const workData = [
     //     description: 'Web Design',
     //     bgImage: '/work-3.png',
     // },
-    // {
-    //     title: 'UI/UX designing',
-    //     description: 'UI/UX Design',
-    //     bgImage: '/work-4.png',
-    // },
+    {
+        title: 'Backend Development',
+        description: 'Connectivity',
+        bgImage: '/work-4.png',
+    },
 ]
 
 export const serviceData = [
-    { icon: assets.web_icon, title: 'Web design', description: 'Web development is the process of building, programming...', link: '' },
-    { icon: assets.mobile_icon, title: 'Mobile app', description: 'Mobile app development involves creating software for mobile devices...', link: '' },
+    { icon: assets.web_icon, title: 'Web design', description: 'Creating responsive, modern, and user-friendly websites with clean code, interactive interfaces, and powerful functionality to bring ideas to life.', link: '' },
+    { icon: assets.mobile_icon, title: 'Backend Development', description: 'Developing secure and scalable server-side applications, REST APIs, and database-driven systems using Python, Django, and Node.js.', link: '' },
     // { icon: assets.ui_icon, title: 'UI/UX design', description: 'UI/UX design focuses on creating a seamless user experience...', link: '' },
     // { icon: assets.graphics_icon, title: 'Graphics design', description: 'Creative design solutions to enhance visual communication...', link: '' },
 ]

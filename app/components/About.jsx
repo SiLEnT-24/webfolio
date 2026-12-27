@@ -14,6 +14,20 @@ const About = () => {
 
   return (
     <section ref={ref} id="about" className="px-[8%] py-24 scroll-mt-20 overflow-hidden">
+      <h2 className="display-title relative text-center mb-12">
+                {[2, 1].map((n) => (
+                  <motion.span
+                    key={n}
+                    aria-hidden="true"
+                    className="absolute right-0 top-0"
+                    initial={{ y: 0, opacity: 0 }}
+                    whileInView={{ y: `${n * -0.45}em`, opacity: 0.18 / n }}
+                    transition={{ duration: 0.9, delay: n * 0.15 }}
+                  >
+                    About
+                  </motion.span>
+                ))}
+              </h2>
       <div className="max-w-2xl ml-auto mt-24">
         <p className="text-xl leading-relaxed">
           I’m a B.Tech CSE student passionate about <span className="hl">AI/ML, full-stack development, 

@@ -5,17 +5,17 @@ const skillGroups = [
   {
     title: 'Languages',
     description: 'What I write most of my code in.',
-    items: ['Python', 'HTML', 'CSS', 'JavaScript'],
+    items: ['Python', 'HTML', 'CSS', 'JavaScript','React','C++'],
   },
   {
     title: 'Backend & Data',
     description: 'Building APIs and storing data.',
-    items: ['Node.js', 'Python', 'REST APIs','Django', 'MySQL', 'MongoDB'],
+    items: ['Node.js', 'Python', 'REST APIs','Django', 'MySQL', 'MongoDB','Docker'],
   },
   {
     title: 'AI & LLMs',
     description: 'Integrating Large Language Models (LLMs) into real-world applications.',
-    items: ['OpenAI API', 'Google Gemini API', 'OpenRouter', 'AbuseIPDB', 'VirusTotal','GeoLite2_db'],
+    items: ['OpenAI API', 'Google Gemini API', 'OpenRouter', 'AbuseIPDB', 'VirusTotal','GeoLite2_db','Claude','Qwen'],
   },
   {
     title: 'Computer Science',
@@ -28,7 +28,20 @@ const Skills = () => {
   return (
     <section id="skills" className="w-full px-[8%] sm:px-[12%] py-10 scroll-mt-20">
       <h4 className="text-center mb-2 text-lg font-Ovo">What I work with</h4>
-      <h2 className="display-title text-center">Skills</h2>
+      <h2 className="display-title relative text-center mb-12">
+                {[2, 1].map((n) => (
+                  <motion.span
+                    key={n}
+                    aria-hidden="true"
+                    className="absolute right-0 top-0"
+                    initial={{ y: 1, opacity: 0 }}
+                    whileInView={{ y: `${n * -0.45}em`, opacity: 0.18 / n }}
+                    transition={{ duration: 0.9, delay: n * 0.15 }}
+                  >
+                    Skills
+                  </motion.span>
+                ))}
+              </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-12 max-w-4xl mx-auto">
         {skillGroups.map(({ title, description, items }, index) => (
